@@ -1,4 +1,4 @@
-const CACHE_NAME = 'belote-coinche-pwa-v14';
+const CACHE_NAME = 'belote-coinche-pwa-v15';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',

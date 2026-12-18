@@ -131,10 +131,11 @@ export class ScoreSheetPresenter {
           ? 'Générale'
           : String(r.input.contractValue);
 
+      const takerTeamLabel = r.result.takerTeam === 'NS' ? 'Nous' : 'Eux';
       const contractSummary =
         game.mode === 'BELOTE_CLASSIC'
-          ? `Prise ${r.result.takerTeam} (${r.input.trump})`
-          : `${r.result.takerTeam} : ${contractName} ${r.input.trump}${coincheSuffix}`;
+          ? `Prise ${takerTeamLabel} (${r.input.trump})`
+          : `${takerTeamLabel} : ${contractName} ${r.input.trump}${coincheSuffix}`;
 
       const statusBadge: 'RÉUSSI' | 'CHUTE' | 'LITIGE' = r.result.isLitige
         ? 'LITIGE'
@@ -156,7 +157,7 @@ export class ScoreSheetPresenter {
         cumulativeEW: runningEW,
         explanation: r.result.breakdownExplanation,
       };
-    });
+    }).reverse();
 
     const syncBadgeLabel =
       syncStatus.connectivity === 'OFFLINE_BOAT'
@@ -175,8 +176,8 @@ export class ScoreSheetPresenter {
         game.mode === 'BELOTE_CLASSIC'
           ? 'Belote Classique'
           : 'Coinche / Belote Coinchée',
-      teamNSLabel: nsPlayers || 'Nord - Sud',
-      teamEWLabel: ewPlayers || 'Est - Ouest',
+      teamNSLabel: nsPlayers || 'Nous',
+      teamEWLabel: ewPlayers || 'Eux',
       scoreNS: game.scoreNS,
       scoreEW: game.scoreEW,
       targetScore: game.targetScore,

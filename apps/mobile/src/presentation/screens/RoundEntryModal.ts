@@ -66,8 +66,8 @@ export class RoundEntryFormController {
     readonly label: string;
   }> = [
     { value: undefined, label: 'Aucune' },
-    { value: 'NS', label: 'Nord-Sud (+20)' },
-    { value: 'EW', label: 'Est-Ouest (+20)' },
+    { value: 'NS', label: 'Nous (+20)' },
+    { value: 'EW', label: 'Eux (+20)' },
   ];
 
   /** Options de boutons tactiles dans la fenêtre modale d'Annonces */

@@ -421,7 +421,7 @@
         <!-- TABLEAU D'AFFICHAGE DES SCORES (NORD-SUD vs EST-OUEST) -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="p-3 rounded-xl bg-gradient-to-br from-blue-950/90 to-slate-900 border border-blue-500/40">
-            <div class="text-[10px] font-bold uppercase text-blue-300 truncate" id="nsPlayersLabel">Nord-Sud</div>
+            <div class="text-[10px] font-bold uppercase text-blue-300 truncate" id="nsPlayersLabel">Nous</div>
             <div class="mt-1 flex items-baseline justify-between">
               <span id="scoreNS" class="text-2xl sm:text-3xl font-black text-white">0</span>
               <span id="targetNSLabel" class="text-[10px] text-blue-300">/ 2000</span>
@@ -432,7 +432,7 @@
           </div>
 
           <div class="p-3 rounded-xl bg-gradient-to-br from-rose-950/90 to-slate-900 border border-rose-500/40">
-            <div class="text-[10px] font-bold uppercase text-rose-300 truncate" id="ewPlayersLabel">Est-Ouest</div>
+            <div class="text-[10px] font-bold uppercase text-rose-300 truncate" id="ewPlayersLabel">Eux</div>
             <div class="mt-1 flex items-baseline justify-between">
               <span id="scoreEW" class="text-2xl sm:text-3xl font-black text-white">0</span>
               <span id="targetEWLabel" class="text-[10px] text-rose-300">/ 2000</span>
@@ -541,10 +541,10 @@
         <label class="text-[11px] text-slate-400 font-bold">1. Équipe Preneuse</label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="setTaker('NS')" id="takerNS" class="py-2.5 px-3 rounded-xl border text-xs font-bold bg-blue-600/30 border-blue-500 text-white">
-            Nord-Sud
+            Nous
           </button>
           <button type="button" onclick="setTaker('EW')" id="takerEW" class="py-2.5 px-3 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">
-            Est-Ouest
+            Eux
           </button>
         </div>
       </div>
@@ -584,16 +584,20 @@
       <!-- 5. Points réalisés -->
       <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-blue-300 font-bold">Plis NS : <strong id="valPtsNS" class="text-sm">100</strong></span>
+          <span class="text-blue-300 font-bold">Plis Nous : <strong id="valPtsNS" class="text-sm">100</strong></span>
           <span id="specialTrickBadge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">100%</span>
-          <span class="text-rose-300 font-bold">Plis EO : <strong id="valPtsEW" class="text-sm">62</strong></span>
+          <span class="text-rose-300 font-bold">Plis Eux : <strong id="valPtsEW" class="text-sm">62</strong></span>
         </div>
 
         <div class="w-full h-2.5 rounded-full bg-rose-500/40 overflow-hidden flex border border-slate-600">
           <div id="trickVisualBarNS" class="h-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-200" style="width: 61.7%"></div>
         </div>
 
-        <input id="sliderPtsNS" type="range" min="0" max="162" step="1" value="100" oninput="onSliderChange(this.value)" class="w-full cursor-pointer" />
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="adjustTrickPoints(-1)" aria-label="Retirer 1 point à Nous" class="w-9 h-9 shrink-0 rounded-xl bg-slate-700 active:bg-slate-600 active:scale-95 border border-slate-600 text-white text-lg font-black flex items-center justify-center transition">−</button>
+          <input id="sliderPtsNS" type="range" min="0" max="162" step="1" value="100" oninput="onSliderChange(this.value)" class="flex-1 min-w-0 cursor-pointer" />
+          <button type="button" onclick="adjustTrickPoints(1)" aria-label="Ajouter 1 point à Nous" class="w-9 h-9 shrink-0 rounded-xl bg-slate-700 active:bg-slate-600 active:scale-95 border border-slate-600 text-white text-lg font-black flex items-center justify-center transition">+</button>
+        </div>
 
         <div class="grid grid-cols-5 gap-1 pt-0.5">
           <button type="button" onclick="setSpecialOutcome('DEDANS')" class="py-1.5 rounded bg-slate-700 text-[10px] text-slate-200 font-semibold">Dedans</button>
@@ -609,8 +613,8 @@
         <label class="text-[11px] text-slate-400 font-bold">6. Belote-Rebelote (+20 pts)</label>
         <div class="grid grid-cols-3 gap-1.5">
           <button type="button" onclick="setBeloteBy('NONE')" id="beloteBtn-NONE" class="py-2 rounded-xl border text-xs font-bold bg-blue-600/30 border-blue-500 text-white">Aucune</button>
-          <button type="button" onclick="setBeloteBy('NS')" id="beloteBtn-NS" class="py-2 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">👑 NS (+20)</button>
-          <button type="button" onclick="setBeloteBy('EW')" id="beloteBtn-EW" class="py-2 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">👑 EO (+20)</button>
+          <button type="button" onclick="setBeloteBy('NS')" id="beloteBtn-NS" class="py-2 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">👑 Nous (+20)</button>
+          <button type="button" onclick="setBeloteBy('EW')" id="beloteBtn-EW" class="py-2 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">👑 Eux (+20)</button>
         </div>
       </div>
 
@@ -633,8 +637,8 @@
           <div id="previewDetail" class="text-[10px] text-slate-400">Plis : 100 / 62</div>
         </div>
         <div class="text-right text-xs">
-          <div>NS : <strong id="previewNS" class="text-blue-300 font-bold">+200</strong></div>
-          <div>EO : <strong id="previewEW" class="text-rose-300 font-bold">+60</strong></div>
+          <div>Nous : <strong id="previewNS" class="text-blue-300 font-bold">+200</strong></div>
+          <div>Eux : <strong id="previewEW" class="text-rose-300 font-bold">+60</strong></div>
         </div>
       </div>
 
@@ -678,10 +682,10 @@
 
       <div class="grid grid-cols-2 gap-2">
         <button type="button" onclick="setAnnouncementTeam('NS')" id="annTeamBtn-NS" class="py-2 rounded-xl border text-xs font-bold bg-blue-600/30 border-blue-500 text-white">
-          Équipe Nord-Sud
+          Nous
         </button>
         <button type="button" onclick="setAnnouncementTeam('EW')" id="annTeamBtn-EW" class="py-2 rounded-xl border text-xs font-bold bg-slate-800 border-slate-700 text-slate-300">
-          Équipe Est-Ouest
+          Eux
         </button>
       </div>
 
@@ -768,6 +772,10 @@
 
     const SEAT_ORDER = ['NORTH', 'EAST', 'SOUTH', 'WEST'];
     const SEAT_LABELS = { NORTH: 'Nord', EAST: 'Est', SOUTH: 'Sud', WEST: 'Ouest' };
+
+    function teamLabel(team) {
+      return team === 'NS' ? 'Nous' : 'Eux';
+    }
 
     function getNextSeat(seat) {
       const idx = SEAT_ORDER.indexOf(seat);
@@ -927,10 +935,10 @@
       if (!container) return;
 
       const seatsMeta = [
-        { seat: 'NORTH', teamLabel: 'Nord (Vous • Éq. NS)', color: 'blue' },
-        { seat: 'SOUTH', teamLabel: 'Sud (Partenaire • Éq. NS)', color: 'blue' },
-        { seat: 'EAST',  teamLabel: 'Est (Adversaire 1 • Éq. EO)', color: 'rose' },
-        { seat: 'WEST',  teamLabel: 'Ouest (Adversaire 2 • Éq. EO)', color: 'rose' }
+        { seat: 'NORTH', teamLabel: 'Nord (Vous • Nous)', color: 'blue' },
+        { seat: 'SOUTH', teamLabel: 'Sud (Partenaire • Nous)', color: 'blue' },
+        { seat: 'EAST',  teamLabel: 'Est (Adversaire 1 • Eux)', color: 'rose' },
+        { seat: 'WEST',  teamLabel: 'Ouest (Adversaire 2 • Eux)', color: 'rose' }
       ];
 
       container.innerHTML = seatsMeta.map(m => {
@@ -1275,10 +1283,10 @@
         state.annLabels = [];
         state.takerSeat = r.takerSeat || null;
         state.annList = Array.isArray(r.annList) ? r.annList.slice() : [];
-        state.annList.forEach(a => state.annLabels.push(`${a.team === 'NS' ? 'NS' : 'EO'}: ${a.label} (+${a.points})`));
+        state.annList.forEach(a => state.annLabels.push(`${teamLabel(a.team)}: ${a.label} (+${a.points})`));
         if (state.annList.length === 0) {
-        if (state.annNS > 0) state.annLabels.push(`NS (+${state.annNS})`);
-        if (state.annEW > 0) state.annLabels.push(`EO (+${state.annEW})`);
+        if (state.annNS > 0) state.annLabels.push(`Nous (+${state.annNS})`);
+        if (state.annEW > 0) state.annLabels.push(`Eux (+${state.annEW})`);
         }
 
         document.getElementById('formModeTitle').textContent = `✏️ Modifier la Donne #${r.num}`;
@@ -1482,10 +1490,10 @@
       state.annList.push({ team: state.annTeam, label, points });
       if (state.annTeam === 'NS') {
         state.annNS += points;
-        state.annLabels.push(`NS: ${label} (+${points})`);
+        state.annLabels.push(`Nous: ${label} (+${points})`);
       } else {
         state.annEW += points;
-        state.annLabels.push(`EO: ${label} (+${points})`);
+        state.annLabels.push(`Eux: ${label} (+${points})`);
       }
       updateAnnouncementSummaryUI();
       updatePreview();
@@ -1512,8 +1520,8 @@
         btnClear.classList.add('hidden');
       } else {
         const parts = [];
-        if (state.annNS > 0) parts.push(`NS +${state.annNS}`);
-        if (state.annEW > 0) parts.push(`EO +${state.annEW}`);
+        if (state.annNS > 0) parts.push(`Nous +${state.annNS}`);
+        if (state.annEW > 0) parts.push(`Eux +${state.annEW}`);
         badge.textContent = parts.join(' • ');
         badge.className = 'px-2 py-0.5 rounded-lg bg-blue-500/30 text-blue-200 border border-blue-400/40 text-[10px] font-bold';
         modalDetail.textContent = state.annLabels.join(', ');
@@ -1528,6 +1536,12 @@
       state.trickSpecial = null;
       updateTrickBarUI();
       updatePreview();
+    }
+
+    function adjustTrickPoints(delta) {
+      const base = Math.min(162, state.ptsNS);
+      const next = Math.max(0, Math.min(162, base + delta));
+      onSliderChange(next);
     }
 
     // Plis réalisés : indépendant du contrat annoncé. Un second clic sur le même bouton donne le Capot à l'autre équipe.
@@ -1645,7 +1659,7 @@
       const res = computeRoundScore();
       const statusEl = document.getElementById('previewStatus');
       if (res.contractSuccess) {
-        statusEl.textContent = '✓ Contrat Réussi (' + (state.taker === 'EW' ? 'EO' : state.taker) + ')';
+        statusEl.textContent = '✓ Contrat Réussi (' + teamLabel(state.taker) + ')';
         statusEl.className = 'text-xs font-bold text-emerald-400';
       } else {
         statusEl.textContent = '✗ Contrat Chuté';
@@ -1753,7 +1767,7 @@
       } else {
         let runNS = 0;
         let runEW = 0;
-        listEl.innerHTML = g.rounds.map((r, idx) => {
+        const renderedRounds = g.rounds.map((r, idx) => {
           runNS += r.scoreNS;
           runEW += r.scoreEW;
           const multTxt = r.mult === 2 ? ' x2' : r.mult === 4 ? ' x4' : '';
@@ -1775,7 +1789,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-black text-white">#${r.num}</span>
                   <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-300">🎴 ${dealerName}</span>
-                  <span class="text-xs font-bold ${r.taker === 'NS' ? 'text-blue-300' : 'text-rose-300'}">${r.taker === 'EW' ? 'EO' : r.taker} ${contractTitle} ${SUIT_ICONS[r.suit]}${multTxt}</span>
+                  <span class="text-xs font-bold ${r.taker === 'NS' ? 'text-blue-300' : 'text-rose-300'}">${teamLabel(r.taker)} ${contractTitle} ${SUIT_ICONS[r.suit]}${multTxt}</span>
                   <span class="text-[10px] px-1.5 py-0.2 rounded ${r.isSuccess ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${r.isSuccess ? '✓' : '✗'}</span>
                 </div>
                 <div class="text-[11px] text-slate-400">
@@ -1792,7 +1806,8 @@
               </div>
             </div>
           `;
-        }).join('');
+        });
+        listEl.innerHTML = renderedRounds.reverse().join('');
       }
 
       document.getElementById('scoreNS').textContent = totNS;
@@ -1860,7 +1875,7 @@
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded ${
                     g.syncStatus === 'SYNCED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
                   }">${g.syncStatus === 'SYNCED' ? '☁️ Synchronisée' : '⏳ Non synchronisée'}</span>
-                  ${isSharedFromFriend ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">👥 Partagée (${SEAT_LABELS[mySeat]} • Éq. ${myTeam === 'NS' ? 'NS' : 'EO'})</span>` : ''}
+                  ${isSharedFromFriend ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">👥 Partagée (${SEAT_LABELS[mySeat]} • ${teamLabel(myTeam)})</span>` : ''}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded ${
                     locked ? 'bg-purple-500/20 text-purple-300' : 'bg-blue-500/20 text-blue-300'
                   }">${locked ? '🔒 Terminée & Verrouillée' : '▶️ En cours'}</span>
